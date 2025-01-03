@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consensus Storm Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <p class="kicker">Distributed Systems Playground</p>
+      <h1>Consensus Storm Simulator</h1>
+      <p>Visualize leader election dynamics under latency spikes and network partitions.</p>
+    </div>
+    <button id="pauseBtn">Pause</button>
+  </header>
+
+  <main>
+    <section class="panel viz">
+      <h2>Cluster Topology</h2>
+      <canvas id="net" width="900" height="430"></canvas>
+    </section>
+
+    <section class="panel controls">
+      <h2>Fault Controls</h2>
+      <label>Nodes
+        <input id="nodeCount" type="range" min="5" max="15" value="9" />
+      </label>
+      <label>Base latency (ms)
+        <input id="latency" type="range" min="20" max="600" value="120" />
+      </label>
+      <label>Packet loss (%)
+        <input id="loss" type="range" min="0" max="40" value="5" />
+      </label>
+      <div class="actions">
+        <button id="partition">Inject Partition</button>
+        <button id="heal">Heal Network</button>
+        <button id="election">Force Election</button>
+      </div>
+      <article class="stats">
+        <p>Leader: <strong id="leader">-</strong></p>
+        <p>Term: <strong id="term">1</strong></p>
+        <p>Commit index: <strong id="commit">0</strong></p>
+      </article>
+    </section>
+
+    <section class="panel feed">
+      <h2>Replication Feed</h2>
+      <ul id="feed"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
